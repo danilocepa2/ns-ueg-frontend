@@ -1,66 +1,579 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Núcleo de Seleção da Universidade Estadual de Goiás — Inscrições, editais e resultados de processos seletivos e vestibulares." />
-  <meta name="theme-color" content="#003F7F" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Núcleo de Seleção da Universidade Estadual de Goiás — Inscrições, editais e resultados de processos seletivos e vestibulares.">
+  <meta name="theme-color" content="#003F7F">
   <title>Núcleo de Seleção — UEG</title>
 
-  <!-- Ícones Tabler (outline) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css" />
+  <!-- Tabler Icons (outline) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css">
 
-  <!-- Fonte Inter via Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Inter via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ════════════════════════════════════════════
+       TOKENS — Paleta oficial UEG
+       Azul: #003F7F (Pantone 2955 C)
+       Amarelo: #F5C400 (Pantone 116 C)
+    ════════════════════════════════════════════ */
+    :root {
+      --blue-900: #001E3C;
+      --blue-800: #003F7F;
+      --blue-700: #0E509A;
+      --blue-500: #1A70CC;
+      --blue-100: #D0E4F8;
+      --blue-50:  #E8F0FA;
+
+      --gold-600: #C89800;
+      --gold-500: #F5C400;
+      --gold-50:  #FEF8D8;
+
+      --gray-900: #111827;
+      --gray-700: #374151;
+      --gray-500: #6B7280;
+      --gray-300: #D1D5DB;
+      --gray-100: #F3F4F6;
+      --gray-50:  #F9FAFB;
+      --white:    #FFFFFF;
+
+      --success-bg:   #ECFDF5;
+      --success-text: #065F46;
+
+      --font: 'Inter', system-ui, -apple-system, sans-serif;
+      --max-w: 1100px;
+      --r-sm: 4px;
+      --r-md: 8px;
+      --r-lg: 12px;
+      --r-xl: 16px;
+    }
+
+    /* ── Alto contraste ── */
+    body.hc {
+      --blue-800: #00224A;
+      --gray-700: #000;
+      --gray-500: #222;
+      --gray-300: #444;
+      --gray-100: #fff;
+      --gray-50:  #fff;
+    }
+    body.hc .site-header,
+    body.hc .a11y-bar { border-color: #fff; }
+    body.hc .news-link { color: #000; }
+
+    /* ── Sem animações ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    /* ════════════════════════════════════════════
+       RESET
+    ════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--gray-900);
+      background: var(--gray-50);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img  { max-width: 100%; height: auto; display: block; }
+    a    { color: inherit; }
+    ul   { list-style: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ════════════════════════════════════════════
+       SKIP LINK
+    ════════════════════════════════════════════ */
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 9999;
+      background: var(--blue-800); color: var(--white);
+      padding: 10px 20px; font-size: 14px; font-weight: 600;
+      border-radius: 0 0 var(--r-md) 0; text-decoration: none;
+    }
+    .skip-link:focus { left: 0; outline: 3px solid var(--gold-500); outline-offset: 2px; }
+
+    /* ════════════════════════════════════════════
+       TOPBAR
+    ════════════════════════════════════════════ */
+    .topbar {
+      background: var(--blue-800);
+      border-bottom: 3px solid var(--gold-500);
+    }
+    .topbar-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 10px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .topbar-logos { display: flex; align-items: center; gap: 16px; }
+    .topbar-logo-link {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--white);
+    }
+    .logo-badge {
+      width: 42px; height: 42px; border-radius: var(--r-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.02em; flex-shrink: 0;
+    }
+    .logo-badge.gov { background: var(--gold-500); color: var(--blue-900); }
+    .logo-badge.ueg { background: var(--white); color: var(--blue-800); }
+    .logo-text strong { display: block; font-size: 13px; font-weight: 600; line-height: 1.2; }
+    .logo-text span   { display: block; font-size: 11px; opacity: 0.75; }
+    .topbar-divider { width: 1px; height: 32px; background: rgba(255,255,255,0.2); flex-shrink: 0; }
+    .topbar-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .topbar-link {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 12px; color: rgba(255,255,255,0.85); text-decoration: none;
+      padding: 5px 10px; border-radius: var(--r-sm);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: background 0.15s, color 0.15s;
+    }
+    .topbar-link:hover,
+    .topbar-link:focus-visible {
+      background: rgba(255,255,255,0.15); color: var(--white);
+      outline: 2px solid var(--gold-500); outline-offset: 1px;
+    }
+
+    /* ════════════════════════════════════════════
+       BARRA ACESSIBILIDADE
+    ════════════════════════════════════════════ */
+    .a11y-bar { background: var(--blue-900); }
+    .a11y-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 5px 24px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .a11y-label { font-size: 11px; color: rgba(255,255,255,0.55); margin-right: 4px; }
+    .a11y-btn {
+      font-size: 12px; color: rgba(255,255,255,0.8);
+      background: transparent; border: 1px solid rgba(255,255,255,0.2);
+      padding: 3px 10px; border-radius: var(--r-sm);
+      transition: background 0.12s; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .a11y-btn:hover,
+    .a11y-btn:focus-visible {
+      background: rgba(255,255,255,0.15); color: var(--white);
+      outline: 2px solid var(--gold-500); outline-offset: 1px;
+    }
+    .a11y-btn[aria-pressed="true"] {
+      background: var(--gold-500); color: var(--blue-900);
+      border-color: var(--gold-500); font-weight: 600;
+    }
+    .a11y-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.15); margin: 0 4px; }
+
+    /* ════════════════════════════════════════════
+       HEADER / NAV
+    ════════════════════════════════════════════ */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-300);
+      position: sticky; top: 0; z-index: 200;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+    .header-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 0 24px;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .header-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 0; flex-shrink: 0; text-decoration: none; color: inherit;
+    }
+    .brand-badge {
+      width: 38px; height: 38px; background: var(--blue-800); color: var(--gold-500);
+      border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+    .brand-name { font-size: 15px; font-weight: 600; color: var(--gray-900); line-height: 1.2; display: block; }
+    .brand-sub  { font-size: 11px; color: var(--gray-500); display: block; }
+
+    /* Hamburguer */
+    .nav-toggle {
+      display: none; background: none; border: none;
+      padding: 8px; color: var(--gray-700); margin-left: auto;
+      border-radius: var(--r-sm);
+    }
+    .nav-toggle:focus-visible { outline: 2px solid var(--blue-800); }
+    .nav-toggle .ti { font-size: 22px; }
+
+    /* Nav desktop */
+    .nav-main {
+      display: flex; align-items: center;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-main::-webkit-scrollbar { display: none; }
+    .nav-item {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13.5px; font-weight: 400; color: var(--gray-700);
+      text-decoration: none; padding: 16px 13px;
+      border-bottom: 2px solid transparent; white-space: nowrap;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .nav-item .ti { font-size: 15px; }
+    .nav-item:hover,
+    .nav-item:focus-visible { color: var(--blue-800); border-bottom-color: var(--blue-500); outline: none; }
+    .nav-item.active { color: var(--blue-800); border-bottom-color: var(--blue-800); font-weight: 600; }
+
+    /* ════════════════════════════════════════════
+       HERO — SEM gradient animado (bug fix)
+    ════════════════════════════════════════════ */
+    .hero {
+      background: var(--blue-800);          /* fallback sólido */
+      background-color: var(--blue-800);
+      border-bottom: 4px solid var(--gold-500);
+    }
+    .hero-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 48px 24px 40px;
+      display: flex; gap: 40px; align-items: center; flex-wrap: wrap;
+    }
+    .hero-content { flex: 1; min-width: 260px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(245,196,0,0.15);
+      border: 1px solid rgba(245,196,0,0.4);
+      color: var(--gold-500); font-size: 12px; font-weight: 500;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 {
+      font-size: 2rem; font-weight: 400; color: rgba(255,255,255,0.9);
+      line-height: 1.25; margin-bottom: 12px;
+    }
+    .hero h1 strong { font-weight: 700; color: var(--white); }
+    .hero-desc {
+      font-size: 15px; color: rgba(255,255,255,0.75);
+      line-height: 1.7; max-width: 420px; margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-cards { display: flex; flex-direction: column; gap: 10px; min-width: 180px; }
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--r-lg); padding: 14px 18px;
+      display: flex; align-items: center; gap: 12px; color: var(--white);
+    }
+    .hero-card .ti { font-size: 20px; color: var(--gold-500); flex-shrink: 0; }
+    .card-label { font-size: 14px; font-weight: 500; flex: 1; }
+    .card-pill {
+      font-size: 11px; font-weight: 500; padding: 2px 9px; border-radius: 20px; margin-left: auto;
+    }
+    .card-pill.open     { background: rgba(245,196,0,0.2); color: var(--gold-500); }
+    .card-pill.upcoming { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.65); }
+
+    /* ════════════════════════════════════════════
+       BOTÕES
+    ════════════════════════════════════════════ */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-500); color: var(--blue-900);
+      font-size: 14px; font-weight: 600; padding: 11px 22px;
+      border-radius: var(--r-md); text-decoration: none; border: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--gold-600); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
+    .btn-primary.block { width: 100%; justify-content: center; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--white);
+      font-size: 14px; font-weight: 500; padding: 11px 22px;
+      border-radius: var(--r-md); border: 1px solid rgba(255,255,255,0.45);
+      text-decoration: none; transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+    .btn-secondary:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
+
+    /* ════════════════════════════════════════════
+       BADGES
+    ════════════════════════════════════════════ */
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 500;
+      padding: 3px 9px; border-radius: var(--r-sm);
+      flex-shrink: 0; white-space: nowrap;
+    }
+    .badge-vestibular { background: #DCFCE7; color: #166534; }
+    .badge-concurso   { background: var(--blue-50); color: var(--blue-800); }
+    .badge-bolsa      { background: var(--gold-50); color: #7B5200; }
+    .badge-pss        { background: #F3E8FF; color: #6B21A8; }
+
+    /* ════════════════════════════════════════════
+       STATUS PILLS (sidebar)
+    ════════════════════════════════════════════ */
+    .pill {
+      font-size: 11px; font-weight: 500; padding: 2px 9px;
+      border-radius: 20px; margin-left: auto; flex-shrink: 0;
+    }
+    .pill.open { background: var(--success-bg); color: var(--success-text); }
+
+    /* ════════════════════════════════════════════
+       LAYOUT PRINCIPAL
+    ════════════════════════════════════════════ */
+    .main-content {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 32px; align-items: start;
+    }
+
+    /* ════════════════════════════════════════════
+       SEÇÃO NOTÍCIAS
+    ════════════════════════════════════════════ */
+    .section-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--gray-300);
+    }
+    .section-title {
+      font-size: 12px; font-weight: 600; color: var(--gray-700);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title .ti { font-size: 15px; color: var(--blue-800); }
+    .section-link {
+      font-size: 12px; color: var(--blue-800); text-decoration: none;
+      display: flex; align-items: center; gap: 4px; font-weight: 500;
+    }
+    .section-link:hover { text-decoration: underline; }
+
+    /* Filtros */
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-btn {
+      font-size: 12px; padding: 5px 14px; border-radius: 20px;
+      border: 1px solid var(--gray-300); background: var(--white);
+      color: var(--gray-700); transition: all 0.12s; cursor: pointer;
+    }
+    .filter-btn:hover { border-color: var(--blue-800); color: var(--blue-800); }
+    .filter-btn.active {
+      background: var(--blue-800); color: var(--white);
+      border-color: var(--blue-800); font-weight: 500;
+    }
+    .filter-btn:focus-visible { outline: 2px solid var(--blue-800); outline-offset: 2px; }
+
+    /* Lista */
+    .news-list { display: flex; flex-direction: column; }
+    .news-item { border-bottom: 1px solid var(--gray-100); }
+    .news-item:last-child { border-bottom: none; }
+    .news-link {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 8px; text-decoration: none; color: inherit;
+      border-radius: var(--r-md); transition: background 0.1s;
+    }
+    .news-link:hover { background: var(--gray-50); }
+    .news-link:focus-visible { outline: 2px solid var(--blue-800); outline-offset: 2px; }
+    .news-body { flex: 1; min-width: 0; }
+    .news-title {
+      font-size: 13.5px; font-weight: 500; color: var(--gray-900);
+      line-height: 1.45; margin-bottom: 5px;
+    }
+    .news-meta {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11px; color: var(--gray-500);
+    }
+    .news-meta .ti { font-size: 12px; }
+    .news-arrow {
+      font-size: 16px; color: var(--gray-300); margin-top: 2px; flex-shrink: 0;
+      transition: color 0.12s;
+    }
+    .news-link:hover .news-arrow { color: var(--blue-800); }
+
+    /* ════════════════════════════════════════════
+       SIDEBAR
+    ════════════════════════════════════════════ */
+    .col-sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+    .sidebar-cta {
+      background: var(--blue-800); border-radius: var(--r-xl);
+      padding: 20px; text-align: center; color: var(--white);
+    }
+    .cta-icon {
+      width: 48px; height: 48px;
+      background: rgba(245,196,0,0.15);
+      border: 2px solid var(--gold-500); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .cta-icon .ti { font-size: 24px; color: var(--gold-500); }
+    .cta-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .cta-desc  { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 16px; line-height: 1.5; }
+
+    .sidebar-card {
+      background: var(--white); border: 1px solid var(--gray-300);
+      border-radius: var(--r-xl); padding: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .sidebar-title {
+      font-size: 11px; font-weight: 600; color: var(--gray-500);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .sidebar-title .ti { font-size: 14px; color: var(--blue-800); }
+
+    .process-list { display: flex; flex-direction: column; gap: 6px; }
+    .process-link {
+      display: flex; align-items: center; gap: 9px;
+      font-size: 13px; color: var(--gray-900); text-decoration: none;
+      padding: 8px 10px; border-radius: var(--r-md);
+      border: 1px solid var(--gray-100); background: var(--gray-50);
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .process-link:hover,
+    .process-link:focus-visible {
+      background: var(--blue-50); border-color: var(--blue-100); color: var(--blue-800); outline: none;
+    }
+    .process-link .ti { font-size: 15px; color: var(--blue-800); flex-shrink: 0; }
+
+    .inst-links { display: flex; flex-direction: column; }
+    .inst-link {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--gray-700); text-decoration: none;
+      padding: 8px 0; border-bottom: 1px solid var(--gray-100);
+      transition: color 0.1s;
+    }
+    .inst-link:last-child { border-bottom: none; }
+    .inst-link:hover,
+    .inst-link:focus-visible { color: var(--blue-800); outline: none; }
+    .inst-link .ti { font-size: 14px; color: var(--blue-500); flex-shrink: 0; }
+
+    /* ════════════════════════════════════════════
+       RODAPÉ
+    ════════════════════════════════════════════ */
+    .site-footer {
+      background: var(--blue-900);
+      border-top: 3px solid var(--gold-500);
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 28px 24px;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .footer-brand-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+    }
+    .footer-badge {
+      width: 32px; height: 32px; background: var(--blue-800); color: var(--gold-500);
+      border-radius: var(--r-md); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; flex-shrink: 0;
+    }
+    .footer-brand-row strong { display: block; font-size: 14px; font-weight: 600; color: var(--white); }
+    .footer-brand-row span  { display: block; font-size: 12px; color: rgba(255,255,255,0.5); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+    .footer-nav a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; }
+    .footer-nav a:hover,
+    .footer-nav a:focus-visible { color: var(--white); text-decoration: underline; outline: none; }
+
+    /* ════════════════════════════════════════════
+       RESPONSIVO
+    ════════════════════════════════════════════ */
+    @media (max-width: 860px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .col-sidebar { order: -1; }
+      .hero-cards { flex-direction: row; flex-wrap: wrap; }
+      .hero-card  { flex: 1; min-width: 140px; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-links { display: none; }
+      .topbar-logos { gap: 10px; }
+      .logo-badge   { width: 34px; height: 34px; font-size: 11px; }
+
+      /* Nav mobile */
+      .nav-toggle { display: flex; }
+      .nav-main {
+        display: none;
+        flex-direction: column; align-items: stretch;
+        /* CORREÇÃO: position fixed evita sumir atrás do conteúdo */
+        position: fixed; top: 65px; left: 0; right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--gray-300);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        z-index: 199;
+        max-height: calc(100vh - 65px);
+        overflow-y: auto;
+      }
+      .nav-main.open { display: flex; }
+      .nav-item {
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--gray-100);
+        border-bottom-width: 1px !important;
+      }
+      .nav-item.active {
+        border-left: 3px solid var(--blue-800);
+        padding-left: 21px;
+        background: var(--blue-50);
+      }
+
+      .hero h1 { font-size: 1.6rem; }
+      .hero-cards { display: none; }
+      .main-content { padding: 24px 16px 40px; }
+      .topbar-inner, .a11y-inner, .header-inner { padding-left: 16px; padding-right: 16px; }
+      .hero-inner { padding: 32px 16px; }
+    }
+
+    /* ════════════════════════════════════════════
+       FOCO VISÍVEL — WCAG 2.1 AA
+    ════════════════════════════════════════════ */
+    :focus-visible {
+      outline: 2px solid var(--blue-800);
+      outline-offset: 2px;
+    }
+
+    /* Oculto para leitores de tela */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════
-       SKIP LINK — Acessibilidade teclado/leitor
-  ════════════════════════════════════════════ -->
+  <!-- Skip link -->
   <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
 
-  <!-- ═══════════════════════════════════════════
-       TOPBAR — Governo de Goiás + UEG
-  ════════════════════════════════════════════ -->
+  <!-- ══ TOPBAR ══ -->
   <div class="topbar" role="banner">
     <div class="topbar-inner">
-
-      <!-- Logos institucionais -->
       <div class="topbar-logos">
-        <a href="https://www.goias.gov.br" target="_blank" rel="noopener" aria-label="Portal do Governo do Estado de Goiás (abre em nova aba)">
-          <!-- Logo Governo de Goiás — SVG inline para máxima performance -->
-          <svg class="logo-gov" viewBox="0 0 180 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-            <!-- Brasão simplificado -->
-            <rect x="0" y="4" width="40" height="40" rx="4" fill="#F5C400"/>
-            <rect x="4" y="8" width="32" height="32" rx="3" fill="#003F7F"/>
-            <text x="20" y="29" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#F5C400">GO</text>
-            <!-- Texto -->
-            <text x="48" y="20" font-family="Inter,sans-serif" font-size="10" font-weight="400" fill="#ffffff" opacity="0.85">Governo do</text>
-            <text x="48" y="33" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#ffffff">Estado de Goiás</text>
-          </svg>
+
+        <a href="https://www.goias.gov.br" target="_blank" rel="noopener"
+           class="topbar-logo-link"
+           aria-label="Portal do Governo do Estado de Goiás (abre em nova aba)">
+          <div class="logo-badge gov" aria-hidden="true">GO</div>
+          <div class="logo-text">
+            <strong>Governo do</strong>
+            <span>Estado de Goiás</span>
+          </div>
         </a>
 
         <div class="topbar-divider" aria-hidden="true"></div>
 
-        <a href="https://www.ueg.br" target="_blank" rel="noopener" aria-label="Portal da Universidade Estadual de Goiás (abre em nova aba)">
-          <!-- Logo UEG — baseada na identidade visual oficial (azul #003F7F + amarelo #F5C400) -->
-          <svg class="logo-ueg" viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-            <!-- Símbolo UEG: letras em bloco -->
-            <rect x="0" y="0" width="48" height="48" rx="6" fill="#F5C400"/>
-            <text x="24" y="33" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" font-weight="600" fill="#003F7F">UEG</text>
-            <!-- Nome completo -->
-            <text x="58" y="18" font-family="Inter,sans-serif" font-size="10" font-weight="400" fill="#ffffff" opacity="0.85">Universidade Estadual</text>
-            <text x="58" y="33" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#ffffff">de Goiás</text>
-          </svg>
+        <a href="https://www.ueg.br" target="_blank" rel="noopener"
+           class="topbar-logo-link"
+           aria-label="Portal da Universidade Estadual de Goiás (abre em nova aba)">
+          <div class="logo-badge ueg" aria-hidden="true">UEG</div>
+          <div class="logo-text">
+            <strong>Universidade Estadual</strong>
+            <span>de Goiás</span>
+          </div>
         </a>
+
       </div>
 
-      <!-- Links rápidos -->
       <nav class="topbar-links" aria-label="Links do sistema">
         <a href="http://mail.ueg.br" target="_blank" rel="noopener" class="topbar-link">
           <i class="ti ti-mail" aria-hidden="true"></i> Webmail
@@ -75,241 +588,207 @@
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════════
-       BARRA DE ACESSIBILIDADE
-  ════════════════════════════════════════════ -->
+  <!-- ══ ACESSIBILIDADE ══ -->
   <div class="a11y-bar" role="toolbar" aria-label="Ferramentas de acessibilidade">
     <div class="a11y-inner">
-      <span class="a11y-label" id="label-texto">Tamanho do texto:</span>
-      <button class="a11y-btn" onclick="adjustFont(-1)" aria-label="Diminuir tamanho do texto" aria-describedby="label-texto">A-</button>
-      <button class="a11y-btn" onclick="adjustFont(0)" aria-label="Tamanho padrão do texto" aria-describedby="label-texto">A</button>
-      <button class="a11y-btn" onclick="adjustFont(1)" aria-label="Aumentar tamanho do texto" aria-describedby="label-texto">A+</button>
-
+      <span class="a11y-label" id="lbl-fonte">Texto:</span>
+      <button class="a11y-btn" onclick="setFont(-1)" aria-label="Diminuir tamanho do texto" aria-describedby="lbl-fonte">A-</button>
+      <button class="a11y-btn" onclick="setFont(0)"  aria-label="Tamanho padrão"            aria-describedby="lbl-fonte">A</button>
+      <button class="a11y-btn" onclick="setFont(1)"  aria-label="Aumentar tamanho do texto" aria-describedby="lbl-fonte">A+</button>
       <div class="a11y-sep" aria-hidden="true"></div>
-
-      <button class="a11y-btn" id="btn-contraste" onclick="toggleContrast()" aria-pressed="false" aria-label="Ativar modo de alto contraste">
+      <button class="a11y-btn" id="btn-hc" onclick="toggleHC()" aria-pressed="false" aria-label="Ativar alto contraste">
         <i class="ti ti-contrast" aria-hidden="true"></i> Alto contraste
       </button>
-
       <div class="a11y-sep" aria-hidden="true"></div>
-
-      <a href="https://www.vlibras.gov.br" target="_blank" rel="noopener" class="a11y-btn" aria-label="VLibras — acessibilidade em Libras (abre em nova aba)">
+      <a href="https://www.vlibras.gov.br" target="_blank" rel="noopener" class="a11y-btn"
+         aria-label="VLibras — acessibilidade em Libras (abre em nova aba)">
         <i class="ti ti-hand-stop" aria-hidden="true"></i> Libras
       </a>
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════════
-       NAVEGAÇÃO PRINCIPAL
-  ════════════════════════════════════════════ -->
+  <!-- ══ HEADER / NAV ══ -->
   <header class="site-header">
     <div class="header-inner">
-
-      <!-- Identidade do Núcleo -->
-      <div class="header-brand">
-        <div class="brand-icon" aria-hidden="true">NS</div>
-        <div class="brand-text">
+      <a href="index.html" class="header-brand" aria-label="Núcleo de Seleção UEG — Ir para início">
+        <div class="brand-badge" aria-hidden="true">NS</div>
+        <div>
           <span class="brand-name">Núcleo de Seleção</span>
           <span class="brand-sub">Universidade Estadual de Goiás</span>
         </div>
-      </div>
+      </a>
 
-      <!-- Botão hamburguer (mobile) -->
-      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-main" aria-label="Abrir menu de navegação">
+      <button class="nav-toggle" id="nav-toggle"
+              aria-expanded="false" aria-controls="nav-main"
+              aria-label="Abrir menu de navegação">
         <i class="ti ti-menu-2" aria-hidden="true"></i>
       </button>
 
-      <!-- Menu principal -->
       <nav id="nav-main" class="nav-main" aria-label="Navegação principal">
-        <a href="index.html" class="nav-item active" aria-current="page">
-          <i class="ti ti-home" aria-hidden="true"></i> Início
+        <a href="index.html"      class="nav-item active" aria-current="page">
+          <i class="ti ti-home"          aria-hidden="true"></i> Início
         </a>
         <a href="vestibular.html" class="nav-item">
-          <i class="ti ti-file-text" aria-hidden="true"></i> Vestibular / PS
+          <i class="ti ti-file-text"     aria-hidden="true"></i> Vestibular / PS
         </a>
-        <a href="concursos.html" class="nav-item">
-          <i class="ti ti-briefcase" aria-hidden="true"></i> Concursos / PSS
+        <a href="concursos.html"  class="nav-item">
+          <i class="ti ti-briefcase"     aria-hidden="true"></i> Concursos / PSS
         </a>
-        <a href="sas.html" class="nav-item">
-          <i class="ti ti-school" aria-hidden="true"></i> SAS
+        <a href="sas.html"        class="nav-item">
+          <i class="ti ti-school"        aria-hidden="true"></i> SAS
         </a>
-        <a href="trabalhe.html" class="nav-item">
-          <i class="ti ti-users" aria-hidden="true"></i> Trabalhe Conosco
+        <a href="trabalhe.html"   class="nav-item">
+          <i class="ti ti-users"         aria-hidden="true"></i> Trabalhe Conosco
         </a>
-        <a href="contato.html" class="nav-item">
+        <a href="contato.html"    class="nav-item">
           <i class="ti ti-message-circle" aria-hidden="true"></i> Contato
         </a>
       </nav>
     </div>
   </header>
 
-  <!-- ═══════════════════════════════════════════
-       HERO — CTA Principal
-  ════════════════════════════════════════════ -->
+  <!-- ══ HERO ══ -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-inner">
       <div class="hero-content">
-        <span class="hero-tag" role="status" aria-live="polite">
+        <span class="hero-tag" role="status">
           <i class="ti ti-circle-check" aria-hidden="true"></i>
           Inscrições abertas — Vestibular 2026/2
         </span>
         <h1 id="hero-title">Processo Seletivo<br><strong>UEG 2026</strong></h1>
-        <p class="hero-desc">Faça sua inscrição, acompanhe editais e consulte resultados do processo seletivo da Universidade Estadual de Goiás.</p>
-
+        <p class="hero-desc">
+          Faça sua inscrição, acompanhe editais e consulte resultados do processo seletivo da Universidade Estadual de Goiás.
+        </p>
         <div class="hero-actions" role="group" aria-label="Ações principais">
-          <a href="https://aplicacao.ns.ueg.br/login.asp" target="_blank" rel="noopener" class="btn-primary">
-            <i class="ti ti-login" aria-hidden="true"></i>
-            Área do Candidato
+          <a href="https://aplicacao.ns.ueg.br/login.asp"
+             target="_blank" rel="noopener" class="btn-primary">
+            <i class="ti ti-login" aria-hidden="true"></i> Área do Candidato
           </a>
           <a href="vestibular.html" class="btn-secondary">
-            <i class="ti ti-clipboard-list" aria-hidden="true"></i>
-            Ver Editais
+            <i class="ti ti-clipboard-list" aria-hidden="true"></i> Ver Editais
           </a>
         </div>
       </div>
 
-      <!-- Cards de destaque -->
-      <div class="hero-cards" role="group" aria-label="Processos em destaque">
+      <div class="hero-cards" role="group" aria-label="Status dos processos">
         <div class="hero-card">
-          <i class="ti ti-book" aria-hidden="true"></i>
+          <i class="ti ti-book"          aria-hidden="true"></i>
           <span class="card-label">Vestibular</span>
-          <span class="card-status open">Aberto</span>
+          <span class="card-pill open"    aria-label="Aberto">Aberto</span>
         </div>
         <div class="hero-card">
           <i class="ti ti-device-laptop" aria-hidden="true"></i>
           <span class="card-label">EAD</span>
-          <span class="card-status open">Aberto</span>
+          <span class="card-pill open"   aria-label="Aberto">Aberto</span>
         </div>
         <div class="hero-card">
-          <i class="ti ti-award" aria-hidden="true"></i>
+          <i class="ti ti-award"         aria-hidden="true"></i>
           <span class="card-label">ENEM</span>
-          <span class="card-status upcoming">Em breve</span>
+          <span class="card-pill upcoming" aria-label="Em breve">Em breve</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════
-       CONTEÚDO PRINCIPAL
-  ════════════════════════════════════════════ -->
+  <!-- ══ CONTEÚDO PRINCIPAL ══ -->
   <main id="conteudo-principal" class="main-content">
     <div class="content-grid">
 
-      <!-- ── COLUNA ESQUERDA: Publicações ── -->
-      <section class="col-news" aria-labelledby="noticias-titulo">
+      <!-- Publicações -->
+      <section aria-labelledby="sec-noticias">
         <div class="section-header">
-          <h2 class="section-title" id="noticias-titulo">
+          <h2 class="section-title" id="sec-noticias">
             <i class="ti ti-bell" aria-hidden="true"></i>
             Publicações recentes
           </h2>
-          <a href="noticias.html" class="section-link">Ver todas <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+          <a href="noticias.html" class="section-link">
+            Ver todas <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
 
-        <!-- Filtros -->
-        <div class="filter-row" role="group" aria-label="Filtrar publicações por categoria">
-          <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
-          <button class="filter-btn" data-filter="vestibular" aria-pressed="false">Vestibular</button>
-          <button class="filter-btn" data-filter="concurso" aria-pressed="false">Concurso</button>
-          <button class="filter-btn" data-filter="bolsa" aria-pressed="false">Bolsas</button>
-          <button class="filter-btn" data-filter="pss" aria-pressed="false">PSS</button>
+        <div class="filter-row" role="group" aria-label="Filtrar por categoria">
+          <button class="filter-btn active" data-filter="all"       aria-pressed="true" >Todos</button>
+          <button class="filter-btn"        data-filter="vestibular" aria-pressed="false">Vestibular</button>
+          <button class="filter-btn"        data-filter="concurso"   aria-pressed="false">Concurso</button>
+          <button class="filter-btn"        data-filter="bolsa"      aria-pressed="false">Bolsas</button>
+          <button class="filter-btn"        data-filter="pss"        aria-pressed="false">PSS</button>
         </div>
 
-        <!-- Lista de publicações -->
-        <ul class="news-list" role="list" id="news-list" aria-live="polite" aria-atomic="false">
+        <ul class="news-list" id="news-list" role="list"
+            aria-live="polite" aria-label="Lista de publicações">
 
-          <li class="news-item" data-cat="bolsa" role="listitem">
+          <li class="news-item" data-cat="bolsa">
             <a href="#" class="news-link">
-              <span class="badge badge-bolsa" aria-label="Categoria Bolsa">Bolsa</span>
+              <span class="badge badge-bolsa">Bolsa</span>
               <div class="news-body">
                 <p class="news-title">Bolsa de Incentivo à Extensão Discente 2026 — Lista de candidatos aptos / 2ª chamada</p>
-                <span class="news-meta">
-                  <i class="ti ti-calendar" aria-hidden="true"></i>
-                  <time datetime="2026-06-08">08/06/2026</time>
-                </span>
+                <span class="news-meta"><i class="ti ti-calendar" aria-hidden="true"></i><time datetime="2026-06-08">08/06/2026</time></span>
               </div>
               <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
             </a>
           </li>
 
-          <li class="news-item" data-cat="pss" role="listitem">
+          <li class="news-item" data-cat="pss">
             <a href="#" class="news-link">
-              <span class="badge badge-pss" aria-label="Categoria PSS">PSS</span>
+              <span class="badge badge-pss">PSS</span>
               <div class="news-body">
                 <p class="news-title">PSS Professor de Apoio UEG 2026/2 — Resultado preliminar da heteroidentificação e avaliação multiprofissional</p>
-                <span class="news-meta">
-                  <i class="ti ti-calendar" aria-hidden="true"></i>
-                  <time datetime="2026-06-01">01/06/2026</time>
-                </span>
+                <span class="news-meta"><i class="ti ti-calendar" aria-hidden="true"></i><time datetime="2026-06-01">01/06/2026</time></span>
               </div>
               <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
             </a>
           </li>
 
-          <li class="news-item" data-cat="bolsa" role="listitem">
+          <li class="news-item" data-cat="bolsa">
             <a href="#" class="news-link">
-              <span class="badge badge-bolsa" aria-label="Categoria Bolsa">Bolsa</span>
+              <span class="badge badge-bolsa">Bolsa</span>
               <div class="news-body">
                 <p class="news-title">Bolsa Permanência Discente 2026 — Imigrantes e Indígenas — Candidatos aptos / Anexos</p>
-                <span class="news-meta">
-                  <i class="ti ti-calendar" aria-hidden="true"></i>
-                  <time datetime="2026-05-29">29/05/2026</time>
-                </span>
+                <span class="news-meta"><i class="ti ti-calendar" aria-hidden="true"></i><time datetime="2026-05-29">29/05/2026</time></span>
               </div>
               <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
             </a>
           </li>
 
-          <li class="news-item" data-cat="vestibular" role="listitem">
+          <li class="news-item" data-cat="vestibular">
             <a href="#" class="news-link">
-              <span class="badge badge-vestibular" aria-label="Categoria Vestibular">Vestibular</span>
+              <span class="badge badge-vestibular">Vestibular</span>
               <div class="news-body">
                 <p class="news-title">Vestibular PS UEG 2026/2 — Selecionados para redação / Notas de corte / Gabarito definitivo</p>
-                <span class="news-meta">
-                  <i class="ti ti-calendar" aria-hidden="true"></i>
-                  <time datetime="2026-05-29">29/05/2026</time>
-                </span>
+                <span class="news-meta"><i class="ti ti-calendar" aria-hidden="true"></i><time datetime="2026-05-29">29/05/2026</time></span>
               </div>
               <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
             </a>
           </li>
 
-          <li class="news-item" data-cat="pss" role="listitem">
+          <li class="news-item" data-cat="pss">
             <a href="#" class="news-link">
-              <span class="badge badge-pss" aria-label="Categoria PSS">PSS</span>
+              <span class="badge badge-pss">PSS</span>
               <div class="news-body">
                 <p class="news-title">PSS Coordenador de Polo UAB/UEG 2026/1 — Resultado final / Atas de recursos / Desempenho individual</p>
-                <span class="news-meta">
-                  <i class="ti ti-calendar" aria-hidden="true"></i>
-                  <time datetime="2026-05-29">29/05/2026</time>
-                </span>
+                <span class="news-meta"><i class="ti ti-calendar" aria-hidden="true"></i><time datetime="2026-05-29">29/05/2026</time></span>
               </div>
               <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
             </a>
           </li>
 
-          <li class="news-item" data-cat="concurso" role="listitem">
+          <li class="news-item" data-cat="concurso">
             <a href="#" class="news-link">
-              <span class="badge badge-concurso" aria-label="Categoria Concurso">Concurso</span>
+              <span class="badge badge-concurso">Concurso</span>
               <div class="news-body">
                 <p class="news-title">Concurso Público — Analista de Gestão Governamental 2024/1 — Edital de Convocação n.02 - 2026</p>
-                <span class="news-meta">
-                  <i class="ti ti-calendar" aria-hidden="true"></i>
-                  <time datetime="2026-01-28">28/01/2026</time>
-                </span>
+                <span class="news-meta"><i class="ti ti-calendar" aria-hidden="true"></i><time datetime="2026-01-28">28/01/2026</time></span>
               </div>
               <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
             </a>
           </li>
 
-          <li class="news-item" data-cat="vestibular" role="listitem">
+          <li class="news-item" data-cat="vestibular">
             <a href="#" class="news-link">
-              <span class="badge badge-vestibular" aria-label="Categoria Vestibular">Vestibular</span>
+              <span class="badge badge-vestibular">Vestibular</span>
               <div class="news-body">
                 <p class="news-title">Vestibular PS UEG 2026/1 — Edital de Convocação da 4ª Chamada</p>
-                <span class="news-meta">
-                  <i class="ti ti-calendar" aria-hidden="true"></i>
-                  <time datetime="2026-02-04">04/02/2026</time>
-                </span>
+                <span class="news-meta"><i class="ti ti-calendar" aria-hidden="true"></i><time datetime="2026-02-04">04/02/2026</time></span>
               </div>
               <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
             </a>
@@ -318,37 +797,36 @@
         </ul>
       </section>
 
-      <!-- ── COLUNA DIREITA: Sidebar ── -->
-      <aside class="col-sidebar" aria-label="Informações e acesso rápido">
+      <!-- Sidebar -->
+      <aside class="col-sidebar" aria-label="Acesso rápido">
 
-        <!-- Área do candidato -->
         <div class="sidebar-cta">
-          <div class="sidebar-cta-icon" aria-hidden="true">
+          <div class="cta-icon" aria-hidden="true">
             <i class="ti ti-user-circle"></i>
           </div>
-          <h2 class="sidebar-cta-title">Área do Candidato</h2>
-          <p class="sidebar-cta-desc">Acesse sua inscrição, boleto, comprovante e resultados.</p>
-          <a href="https://aplicacao.ns.ueg.br/login.asp" target="_blank" rel="noopener" class="btn-primary full-width">
+          <p class="cta-title">Área do Candidato</p>
+          <p class="cta-desc">Acesse sua inscrição, boleto, comprovante e resultados.</p>
+          <a href="https://aplicacao.ns.ueg.br/login.asp"
+             target="_blank" rel="noopener" class="btn-primary block">
             <i class="ti ti-login" aria-hidden="true"></i> Entrar
           </a>
         </div>
 
-        <!-- Processos ativos -->
         <div class="sidebar-card">
-          <h2 class="sidebar-title" id="ps-label">
+          <p class="sidebar-title" id="lbl-ps">
             <i class="ti ti-file-certificate" aria-hidden="true"></i>
             Processos ativos
-          </h2>
-          <nav class="process-list" aria-labelledby="ps-label">
+          </p>
+          <nav class="process-list" aria-labelledby="lbl-ps">
             <a href="vestibular.html" class="process-link">
               <i class="ti ti-book" aria-hidden="true"></i>
               <span>Vestibular / PS</span>
-              <span class="pill open" aria-label="Status: Aberto">Aberto</span>
+              <span class="pill open">Aberto</span>
             </a>
             <a href="vestibular.html" class="process-link">
               <i class="ti ti-device-laptop" aria-hidden="true"></i>
               <span>Processo EAD</span>
-              <span class="pill open" aria-label="Status: Aberto">Aberto</span>
+              <span class="pill open">Aberto</span>
             </a>
             <a href="vestibular.html" class="process-link">
               <i class="ti ti-award" aria-hidden="true"></i>
@@ -361,17 +839,16 @@
           </nav>
         </div>
 
-        <!-- Institucional -->
         <div class="sidebar-card">
-          <h2 class="sidebar-title" id="inst-label">
+          <p class="sidebar-title" id="lbl-inst">
             <i class="ti ti-building" aria-hidden="true"></i>
             Institucional
-          </h2>
-          <nav class="inst-links" aria-labelledby="inst-label">
-            <a href="missao.html" class="inst-link"><i class="ti ti-target" aria-hidden="true"></i> Missão e objetivos</a>
-            <a href="historico.html" class="inst-link"><i class="ti ti-history" aria-hidden="true"></i> História do Núcleo</a>
-            <a href="realizados.html" class="inst-link"><i class="ti ti-chart-dots" aria-hidden="true"></i> Processos realizados</a>
-            <a href="organograma.html" class="inst-link"><i class="ti ti-sitemap" aria-hidden="true"></i> Organograma</a>
+          </p>
+          <nav class="inst-links" aria-labelledby="lbl-inst">
+            <a href="missao.html"    class="inst-link"><i class="ti ti-target"      aria-hidden="true"></i> Missão e objetivos</a>
+            <a href="historico.html" class="inst-link"><i class="ti ti-history"     aria-hidden="true"></i> História do Núcleo</a>
+            <a href="realizados.html"class="inst-link"><i class="ti ti-chart-dots"  aria-hidden="true"></i> Processos realizados</a>
+            <a href="organograma.html"class="inst-link"><i class="ti ti-sitemap"    aria-hidden="true"></i> Organograma</a>
             <a href="http://www.transparencia.go.gov.br" target="_blank" rel="noopener" class="inst-link">
               <i class="ti ti-eye" aria-hidden="true"></i> Transparência — GO
             </a>
@@ -385,14 +862,12 @@
     </div>
   </main>
 
-  <!-- ═══════════════════════════════════════════
-       RODAPÉ
-  ════════════════════════════════════════════ -->
+  <!-- ══ RODAPÉ ══ -->
   <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
-      <div class="footer-brand">
-        <div class="footer-logo">
-          <div class="brand-icon small" aria-hidden="true">NS</div>
+      <div>
+        <div class="footer-brand-row">
+          <div class="footer-badge" aria-hidden="true">NS</div>
           <div>
             <strong>Núcleo de Seleção — UEG</strong>
             <span>BR 153, Quadra Área, Km 99 — Anápolis, Goiás</span>
@@ -402,15 +877,126 @@
       </div>
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="https://www.ueg.br/exec/edital/origem/3" target="_blank" rel="noopener">Editais da Graduação</a>
-        <a href="https://ueg.br/cear/" target="_blank" rel="noopener">Ensino a Distância</a>
-        <a href="http://mail.ueg.br" target="_blank" rel="noopener">Webmail</a>
-        <a href="http://www.legislacao.ueg.br" target="_blank" rel="noopener">Legislação</a>
+        <a href="https://ueg.br/cear/"                   target="_blank" rel="noopener">Ensino a Distância</a>
+        <a href="http://mail.ueg.br"                     target="_blank" rel="noopener">Webmail</a>
+        <a href="http://www.legislacao.ueg.br"           target="_blank" rel="noopener">Legislação</a>
         <a href="contato.html">Contato</a>
         <a href="acessibilidade.html">Acessibilidade</a>
       </nav>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <!-- ══ JAVASCRIPT ══ -->
+  <script>
+    'use strict';
+
+    /* ── Tamanho do texto ── */
+    var fontLevel = 1;
+    var fontScales = ['0.9rem', '1rem', '1.125rem'];
+
+    function setFont(delta) {
+      if (delta === 0) {
+        fontLevel = 1;
+      } else {
+        fontLevel = Math.min(2, Math.max(0, fontLevel + delta));
+      }
+      document.documentElement.style.fontSize = fontScales[fontLevel];
+      try { localStorage.setItem('ns_font', fontLevel); } catch(e) {}
+    }
+
+    /* ── Alto contraste ── */
+    function toggleHC() {
+      var on  = document.body.classList.toggle('hc');
+      var btn = document.getElementById('btn-hc');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      try { localStorage.setItem('ns_hc', on ? '1' : '0'); } catch(e) {}
+    }
+
+    /* ── Filtros de notícias ── */
+    function initFilters() {
+      var btns = document.querySelectorAll('.filter-btn');
+      var list = document.getElementById('news-list');
+      if (!btns.length || !list) return;
+
+      btns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          btns.forEach(function(b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-pressed', 'true');
+
+          var filter = btn.getAttribute('data-filter');
+          var items  = list.querySelectorAll('.news-item');
+          var count  = 0;
+
+          items.forEach(function(item) {
+            var show = filter === 'all' || item.getAttribute('data-cat') === filter;
+            item.style.display = show ? '' : 'none';
+            if (show) count++;
+          });
+
+          list.setAttribute('aria-label', 'Lista de publicações: ' + count + ' resultado' + (count !== 1 ? 's' : ''));
+        });
+      });
+    }
+
+    /* ── Menu mobile ── */
+    function initNav() {
+      var toggle = document.getElementById('nav-toggle');
+      var nav    = document.getElementById('nav-main');
+      if (!toggle || !nav) return;
+
+      toggle.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('open');
+        nav.classList.toggle('open', !isOpen);
+        toggle.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+      });
+
+      /* Fecha com ESC */
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      });
+
+      /* Fecha clicando fora */
+      document.addEventListener('click', function(e) {
+        if (!toggle.contains(e.target) && !nav.contains(e.target)) {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    /* ── Restaura preferências ── */
+    function restorePrefs() {
+      try {
+        var savedFont = localStorage.getItem('ns_font');
+        var savedHC   = localStorage.getItem('ns_hc');
+
+        if (savedFont !== null) {
+          fontLevel = parseInt(savedFont, 10) || 1;
+          document.documentElement.style.fontSize = fontScales[fontLevel];
+        }
+        if (savedHC === '1') {
+          document.body.classList.add('hc');
+          var btn = document.getElementById('btn-hc');
+          if (btn) btn.setAttribute('aria-pressed', 'true');
+        }
+      } catch(e) { /* localStorage indisponível — ignora silenciosamente */ }
+    }
+
+    /* ── Init ── */
+    document.addEventListener('DOMContentLoaded', function() {
+      restorePrefs();
+      initNav();
+      initFilters();
+    });
+  </script>
+
 </body>
 </html>
