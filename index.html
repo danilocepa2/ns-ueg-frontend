@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Núcleo de Seleção da Universidade Estadual de Goiás — Inscrições, editais e resultados de processos seletivos e vestibulares." />
+  <meta name="theme-color" content="#003F7F" />
+  <title>Núcleo de Seleção — UEG</title>
+
+  <!-- Ícones Tabler (outline) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css" />
+
+  <!-- Fonte Inter via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       SKIP LINK — Acessibilidade teclado/leitor
+  ════════════════════════════════════════════ -->
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ═══════════════════════════════════════════
+       TOPBAR — Governo de Goiás + UEG
+  ════════════════════════════════════════════ -->
+  <div class="topbar" role="banner">
+    <div class="topbar-inner">
+
+      <!-- Logos institucionais -->
+      <div class="topbar-logos">
+        <a href="https://www.goias.gov.br" target="_blank" rel="noopener" aria-label="Portal do Governo do Estado de Goiás (abre em nova aba)">
+          <!-- Logo Governo de Goiás — SVG inline para máxima performance -->
+          <svg class="logo-gov" viewBox="0 0 180 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <!-- Brasão simplificado -->
+            <rect x="0" y="4" width="40" height="40" rx="4" fill="#F5C400"/>
+            <rect x="4" y="8" width="32" height="32" rx="3" fill="#003F7F"/>
+            <text x="20" y="29" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#F5C400">GO</text>
+            <!-- Texto -->
+            <text x="48" y="20" font-family="Inter,sans-serif" font-size="10" font-weight="400" fill="#ffffff" opacity="0.85">Governo do</text>
+            <text x="48" y="33" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#ffffff">Estado de Goiás</text>
+          </svg>
+        </a>
+
+        <div class="topbar-divider" aria-hidden="true"></div>
+
+        <a href="https://www.ueg.br" target="_blank" rel="noopener" aria-label="Portal da Universidade Estadual de Goiás (abre em nova aba)">
+          <!-- Logo UEG — baseada na identidade visual oficial (azul #003F7F + amarelo #F5C400) -->
+          <svg class="logo-ueg" viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <!-- Símbolo UEG: letras em bloco -->
+            <rect x="0" y="0" width="48" height="48" rx="6" fill="#F5C400"/>
+            <text x="24" y="33" text-anchor="middle" font-family="Inter,sans-serif" font-size="18" font-weight="600" fill="#003F7F">UEG</text>
+            <!-- Nome completo -->
+            <text x="58" y="18" font-family="Inter,sans-serif" font-size="10" font-weight="400" fill="#ffffff" opacity="0.85">Universidade Estadual</text>
+            <text x="58" y="33" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#ffffff">de Goiás</text>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Links rápidos -->
+      <nav class="topbar-links" aria-label="Links do sistema">
+        <a href="http://mail.ueg.br" target="_blank" rel="noopener" class="topbar-link">
+          <i class="ti ti-mail" aria-hidden="true"></i> Webmail
+        </a>
+        <a href="https://www.adms.ueg.br" target="_blank" rel="noopener" class="topbar-link">
+          <i class="ti ti-settings" aria-hidden="true"></i> ADMS
+        </a>
+        <a href="http://www.transparencia.go.gov.br" target="_blank" rel="noopener" class="topbar-link">
+          <i class="ti ti-eye" aria-hidden="true"></i> Transparência
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BARRA DE ACESSIBILIDADE
+  ════════════════════════════════════════════ -->
+  <div class="a11y-bar" role="toolbar" aria-label="Ferramentas de acessibilidade">
+    <div class="a11y-inner">
+      <span class="a11y-label" id="label-texto">Tamanho do texto:</span>
+      <button class="a11y-btn" onclick="adjustFont(-1)" aria-label="Diminuir tamanho do texto" aria-describedby="label-texto">A-</button>
+      <button class="a11y-btn" onclick="adjustFont(0)" aria-label="Tamanho padrão do texto" aria-describedby="label-texto">A</button>
+      <button class="a11y-btn" onclick="adjustFont(1)" aria-label="Aumentar tamanho do texto" aria-describedby="label-texto">A+</button>
+
+      <div class="a11y-sep" aria-hidden="true"></div>
+
+      <button class="a11y-btn" id="btn-contraste" onclick="toggleContrast()" aria-pressed="false" aria-label="Ativar modo de alto contraste">
+        <i class="ti ti-contrast" aria-hidden="true"></i> Alto contraste
+      </button>
+
+      <div class="a11y-sep" aria-hidden="true"></div>
+
+      <a href="https://www.vlibras.gov.br" target="_blank" rel="noopener" class="a11y-btn" aria-label="VLibras — acessibilidade em Libras (abre em nova aba)">
+        <i class="ti ti-hand-stop" aria-hidden="true"></i> Libras
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVEGAÇÃO PRINCIPAL
+  ════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <!-- Identidade do Núcleo -->
+      <div class="header-brand">
+        <div class="brand-icon" aria-hidden="true">NS</div>
+        <div class="brand-text">
+          <span class="brand-name">Núcleo de Seleção</span>
+          <span class="brand-sub">Universidade Estadual de Goiás</span>
+        </div>
+      </div>
+
+      <!-- Botão hamburguer (mobile) -->
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-main" aria-label="Abrir menu de navegação">
+        <i class="ti ti-menu-2" aria-hidden="true"></i>
+      </button>
+
+      <!-- Menu principal -->
+      <nav id="nav-main" class="nav-main" aria-label="Navegação principal">
+        <a href="index.html" class="nav-item active" aria-current="page">
+          <i class="ti ti-home" aria-hidden="true"></i> Início
+        </a>
+        <a href="vestibular.html" class="nav-item">
+          <i class="ti ti-file-text" aria-hidden="true"></i> Vestibular / PS
+        </a>
+        <a href="concursos.html" class="nav-item">
+          <i class="ti ti-briefcase" aria-hidden="true"></i> Concursos / PSS
+        </a>
+        <a href="sas.html" class="nav-item">
+          <i class="ti ti-school" aria-hidden="true"></i> SAS
+        </a>
+        <a href="trabalhe.html" class="nav-item">
+          <i class="ti ti-users" aria-hidden="true"></i> Trabalhe Conosco
+        </a>
+        <a href="contato.html" class="nav-item">
+          <i class="ti ti-message-circle" aria-hidden="true"></i> Contato
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       HERO — CTA Principal
+  ════════════════════════════════════════════ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-tag" role="status" aria-live="polite">
+          <i class="ti ti-circle-check" aria-hidden="true"></i>
+          Inscrições abertas — Vestibular 2026/2
+        </span>
+        <h1 id="hero-title">Processo Seletivo<br><strong>UEG 2026</strong></h1>
+        <p class="hero-desc">Faça sua inscrição, acompanhe editais e consulte resultados do processo seletivo da Universidade Estadual de Goiás.</p>
+
+        <div class="hero-actions" role="group" aria-label="Ações principais">
+          <a href="https://aplicacao.ns.ueg.br/login.asp" target="_blank" rel="noopener" class="btn-primary">
+            <i class="ti ti-login" aria-hidden="true"></i>
+            Área do Candidato
+          </a>
+          <a href="vestibular.html" class="btn-secondary">
+            <i class="ti ti-clipboard-list" aria-hidden="true"></i>
+            Ver Editais
+          </a>
+        </div>
+      </div>
+
+      <!-- Cards de destaque -->
+      <div class="hero-cards" role="group" aria-label="Processos em destaque">
+        <div class="hero-card">
+          <i class="ti ti-book" aria-hidden="true"></i>
+          <span class="card-label">Vestibular</span>
+          <span class="card-status open">Aberto</span>
+        </div>
+        <div class="hero-card">
+          <i class="ti ti-device-laptop" aria-hidden="true"></i>
+          <span class="card-label">EAD</span>
+          <span class="card-status open">Aberto</span>
+        </div>
+        <div class="hero-card">
+          <i class="ti ti-award" aria-hidden="true"></i>
+          <span class="card-label">ENEM</span>
+          <span class="card-status upcoming">Em breve</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTEÚDO PRINCIPAL
+  ════════════════════════════════════════════ -->
+  <main id="conteudo-principal" class="main-content">
+    <div class="content-grid">
+
+      <!-- ── COLUNA ESQUERDA: Publicações ── -->
+      <section class="col-news" aria-labelledby="noticias-titulo">
+        <div class="section-header">
+          <h2 class="section-title" id="noticias-titulo">
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            Publicações recentes
+          </h2>
+          <a href="noticias.html" class="section-link">Ver todas <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filter-row" role="group" aria-label="Filtrar publicações por categoria">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter-btn" data-filter="vestibular" aria-pressed="false">Vestibular</button>
+          <button class="filter-btn" data-filter="concurso" aria-pressed="false">Concurso</button>
+          <button class="filter-btn" data-filter="bolsa" aria-pressed="false">Bolsas</button>
+          <button class="filter-btn" data-filter="pss" aria-pressed="false">PSS</button>
+        </div>
+
+        <!-- Lista de publicações -->
+        <ul class="news-list" role="list" id="news-list" aria-live="polite" aria-atomic="false">
+
+          <li class="news-item" data-cat="bolsa" role="listitem">
+            <a href="#" class="news-link">
+              <span class="badge badge-bolsa" aria-label="Categoria Bolsa">Bolsa</span>
+              <div class="news-body">
+                <p class="news-title">Bolsa de Incentivo à Extensão Discente 2026 — Lista de candidatos aptos / 2ª chamada</p>
+                <span class="news-meta">
+                  <i class="ti ti-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-06-08">08/06/2026</time>
+                </span>
+              </div>
+              <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
+            </a>
+          </li>
+
+          <li class="news-item" data-cat="pss" role="listitem">
+            <a href="#" class="news-link">
+              <span class="badge badge-pss" aria-label="Categoria PSS">PSS</span>
+              <div class="news-body">
+                <p class="news-title">PSS Professor de Apoio UEG 2026/2 — Resultado preliminar da heteroidentificação e avaliação multiprofissional</p>
+                <span class="news-meta">
+                  <i class="ti ti-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-06-01">01/06/2026</time>
+                </span>
+              </div>
+              <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
+            </a>
+          </li>
+
+          <li class="news-item" data-cat="bolsa" role="listitem">
+            <a href="#" class="news-link">
+              <span class="badge badge-bolsa" aria-label="Categoria Bolsa">Bolsa</span>
+              <div class="news-body">
+                <p class="news-title">Bolsa Permanência Discente 2026 — Imigrantes e Indígenas — Candidatos aptos / Anexos</p>
+                <span class="news-meta">
+                  <i class="ti ti-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-05-29">29/05/2026</time>
+                </span>
+              </div>
+              <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
+            </a>
+          </li>
+
+          <li class="news-item" data-cat="vestibular" role="listitem">
+            <a href="#" class="news-link">
+              <span class="badge badge-vestibular" aria-label="Categoria Vestibular">Vestibular</span>
+              <div class="news-body">
+                <p class="news-title">Vestibular PS UEG 2026/2 — Selecionados para redação / Notas de corte / Gabarito definitivo</p>
+                <span class="news-meta">
+                  <i class="ti ti-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-05-29">29/05/2026</time>
+                </span>
+              </div>
+              <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
+            </a>
+          </li>
+
+          <li class="news-item" data-cat="pss" role="listitem">
+            <a href="#" class="news-link">
+              <span class="badge badge-pss" aria-label="Categoria PSS">PSS</span>
+              <div class="news-body">
+                <p class="news-title">PSS Coordenador de Polo UAB/UEG 2026/1 — Resultado final / Atas de recursos / Desempenho individual</p>
+                <span class="news-meta">
+                  <i class="ti ti-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-05-29">29/05/2026</time>
+                </span>
+              </div>
+              <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
+            </a>
+          </li>
+
+          <li class="news-item" data-cat="concurso" role="listitem">
+            <a href="#" class="news-link">
+              <span class="badge badge-concurso" aria-label="Categoria Concurso">Concurso</span>
+              <div class="news-body">
+                <p class="news-title">Concurso Público — Analista de Gestão Governamental 2024/1 — Edital de Convocação n.02 - 2026</p>
+                <span class="news-meta">
+                  <i class="ti ti-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-01-28">28/01/2026</time>
+                </span>
+              </div>
+              <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
+            </a>
+          </li>
+
+          <li class="news-item" data-cat="vestibular" role="listitem">
+            <a href="#" class="news-link">
+              <span class="badge badge-vestibular" aria-label="Categoria Vestibular">Vestibular</span>
+              <div class="news-body">
+                <p class="news-title">Vestibular PS UEG 2026/1 — Edital de Convocação da 4ª Chamada</p>
+                <span class="news-meta">
+                  <i class="ti ti-calendar" aria-hidden="true"></i>
+                  <time datetime="2026-02-04">04/02/2026</time>
+                </span>
+              </div>
+              <i class="ti ti-chevron-right news-arrow" aria-hidden="true"></i>
+            </a>
+          </li>
+
+        </ul>
+      </section>
+
+      <!-- ── COLUNA DIREITA: Sidebar ── -->
+      <aside class="col-sidebar" aria-label="Informações e acesso rápido">
+
+        <!-- Área do candidato -->
+        <div class="sidebar-cta">
+          <div class="sidebar-cta-icon" aria-hidden="true">
+            <i class="ti ti-user-circle"></i>
+          </div>
+          <h2 class="sidebar-cta-title">Área do Candidato</h2>
+          <p class="sidebar-cta-desc">Acesse sua inscrição, boleto, comprovante e resultados.</p>
+          <a href="https://aplicacao.ns.ueg.br/login.asp" target="_blank" rel="noopener" class="btn-primary full-width">
+            <i class="ti ti-login" aria-hidden="true"></i> Entrar
+          </a>
+        </div>
+
+        <!-- Processos ativos -->
+        <div class="sidebar-card">
+          <h2 class="sidebar-title" id="ps-label">
+            <i class="ti ti-file-certificate" aria-hidden="true"></i>
+            Processos ativos
+          </h2>
+          <nav class="process-list" aria-labelledby="ps-label">
+            <a href="vestibular.html" class="process-link">
+              <i class="ti ti-book" aria-hidden="true"></i>
+              <span>Vestibular / PS</span>
+              <span class="pill open" aria-label="Status: Aberto">Aberto</span>
+            </a>
+            <a href="vestibular.html" class="process-link">
+              <i class="ti ti-device-laptop" aria-hidden="true"></i>
+              <span>Processo EAD</span>
+              <span class="pill open" aria-label="Status: Aberto">Aberto</span>
+            </a>
+            <a href="vestibular.html" class="process-link">
+              <i class="ti ti-award" aria-hidden="true"></i>
+              <span>PS via ENEM</span>
+            </a>
+            <a href="sas.html" class="process-link">
+              <i class="ti ti-transfer" aria-hidden="true"></i>
+              <span>SAS — Transferência</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Institucional -->
+        <div class="sidebar-card">
+          <h2 class="sidebar-title" id="inst-label">
+            <i class="ti ti-building" aria-hidden="true"></i>
+            Institucional
+          </h2>
+          <nav class="inst-links" aria-labelledby="inst-label">
+            <a href="missao.html" class="inst-link"><i class="ti ti-target" aria-hidden="true"></i> Missão e objetivos</a>
+            <a href="historico.html" class="inst-link"><i class="ti ti-history" aria-hidden="true"></i> História do Núcleo</a>
+            <a href="realizados.html" class="inst-link"><i class="ti ti-chart-dots" aria-hidden="true"></i> Processos realizados</a>
+            <a href="organograma.html" class="inst-link"><i class="ti ti-sitemap" aria-hidden="true"></i> Organograma</a>
+            <a href="http://www.transparencia.go.gov.br" target="_blank" rel="noopener" class="inst-link">
+              <i class="ti ti-eye" aria-hidden="true"></i> Transparência — GO
+            </a>
+            <a href="http://www.cge.go.gov.br/ouvidoria" target="_blank" rel="noopener" class="inst-link">
+              <i class="ti ti-speakerphone" aria-hidden="true"></i> Ouvidoria
+            </a>
+          </nav>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       RODAPÉ
+  ════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="brand-icon small" aria-hidden="true">NS</div>
+          <div>
+            <strong>Núcleo de Seleção — UEG</strong>
+            <span>BR 153, Quadra Área, Km 99 — Anápolis, Goiás</span>
+          </div>
+        </div>
+        <p class="footer-copy">Desenvolvido pela Universidade Estadual de Goiás. Todos os direitos reservados.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="https://www.ueg.br/exec/edital/origem/3" target="_blank" rel="noopener">Editais da Graduação</a>
+        <a href="https://ueg.br/cear/" target="_blank" rel="noopener">Ensino a Distância</a>
+        <a href="http://mail.ueg.br" target="_blank" rel="noopener">Webmail</a>
+        <a href="http://www.legislacao.ueg.br" target="_blank" rel="noopener">Legislação</a>
+        <a href="contato.html">Contato</a>
+        <a href="acessibilidade.html">Acessibilidade</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
